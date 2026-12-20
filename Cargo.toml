@@ -36,3 +36,8 @@ tower = { version = "0.5.3", features = ["util"] }
 [lints.rust]
 unreachable_pub = "warn"
 unsafe_code = "forbid"
+
+[[example]]
+name = "admin"
+required-features = ["askama"]
+test = true
