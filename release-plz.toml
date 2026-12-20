@@ -1,0 +1,18 @@
+[workspace]
+changelog_config = "cliff.toml"
+changelog_update = true
+dependencies_update = false
+git_release_enable = true
+git_tag_enable = true
+pr_labels = ["release"]
+# Track releases via git tags while artx is used as a path/git dependency.
+# When ready to publish to crates.io, set `git_only = false`, `publish = true`,
+# and configure the `CARGO_REGISTRY_TOKEN` GitHub secret.
+git_only = true
+publish = false
+release_always = false
+semver_check = true
+
+[[package]]
+name = "artx"
+git_tag_name = "v{{ version }}"

@@ -1,0 +1,16 @@
+name: Feature request
+description: A new component or capability
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to build?
+      description: Describe the page and the problem, not only the component.
+    validations:
+      required: true
+  - type: textarea
+    id: html
+    attributes:
+      label: Which HTML element or CSS feature could it use?
+      description: artx uses no JavaScript, so link the MDN page or the standard if you know it.
