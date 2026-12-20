@@ -1,0 +1,174 @@
+.artx-shell-skip {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  padding: calc(var(--artx-space) * 0.5) var(--artx-space);
+  background: var(--artx-surface);
+  color: var(--artx-text);
+  translate: 0 -110%;
+}
+
+.artx-shell-skip:focus {
+  translate: none;
+}
+
+.artx-shell-rail {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--artx-space);
+  padding: calc(var(--artx-space) * 0.75) var(--artx-space);
+  border-bottom: 1px solid var(--artx-border);
+}
+
+.artx-shell-site {
+  min-width: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.artx-shell-menu > summary {
+  padding: calc(var(--artx-space) * 0.4) calc(var(--artx-space) * 0.75);
+  border: 1px solid var(--artx-border);
+  border-radius: var(--artx-radius);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.artx-shell-menu nav {
+  position: absolute;
+  top: 100%;
+  inset-inline-end: var(--artx-space);
+  z-index: 1;
+  box-sizing: border-box;
+  min-width: 12rem;
+  max-width: calc(100vw - 2 * var(--artx-space));
+  max-height: 70vh;
+  padding: calc(var(--artx-space) * 0.5);
+  overflow-y: auto;
+  border: 1px solid var(--artx-border);
+  border-radius: var(--artx-radius);
+  background: var(--artx-surface);
+}
+
+.artx-shell-menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.artx-shell-menu a {
+  display: block;
+  padding: calc(var(--artx-space) * 0.5) calc(var(--artx-space) * 0.75);
+  border-radius: var(--artx-radius);
+  color: var(--artx-text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.artx-shell-menu a:hover {
+  background: color-mix(in oklab, var(--artx-surface) 92%, var(--artx-text));
+}
+
+.artx-shell-menu a[aria-current] {
+  background: color-mix(in oklab, var(--artx-surface) 86%, var(--artx-accent));
+  box-shadow: inset 0 0 0 1px var(--artx-accent);
+  font-weight: 600;
+}
+
+.artx-shell :is(a, summary):focus-visible {
+  outline: 2px solid var(--artx-accent);
+  outline-offset: 2px;
+}
+
+/* Inside the menu, so a scrolling menu does not clip it. */
+.artx-shell-menu a:focus-visible {
+  outline-offset: -2px;
+}
+
+.artx-shell-main {
+  min-width: 0;
+  padding: calc(var(--artx-space) * 1.5) var(--artx-space);
+}
+
+.artx-shell-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--artx-space);
+  margin-bottom: calc(var(--artx-space) * 1.5);
+}
+
+.artx-shell-heading > h1 {
+  min-width: 0;
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.artx-shell-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--artx-space) * 0.5);
+}
+
+@media (min-width: 48rem) {
+  .artx-shell-menu > summary {
+    display: none;
+  }
+
+  /* Shows the links even though the <details> is closed. */
+  .artx-shell-menu::details-content {
+    display: block;
+    content-visibility: visible;
+  }
+
+  .artx-shell-menu nav {
+    position: static;
+    min-width: 0;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+  }
+
+  .artx-shell-main {
+    padding: calc(var(--artx-space) * 1.5);
+  }
+
+  .artx-shell-sidebar {
+    display: grid;
+    grid-template-columns: var(--artx-rail) minmax(0, 1fr);
+    min-height: 100vh;
+  }
+
+  .artx-shell-sidebar > .artx-shell-rail {
+    position: sticky;
+    top: 0;
+    display: block;
+    height: 100vh;
+    overflow-y: auto;
+    border-bottom: 0;
+    border-inline-end: 1px solid var(--artx-border);
+  }
+
+  .artx-shell-sidebar .artx-shell-site {
+    display: block;
+    padding: calc(var(--artx-space) * 0.5) calc(var(--artx-space) * 0.75) var(--artx-space);
+  }
+
+  .artx-shell-navbar > .artx-shell-rail {
+    justify-content: flex-start;
+  }
+
+  .artx-shell-navbar .artx-shell-menu ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--artx-space) * 0.25);
+  }
+}
