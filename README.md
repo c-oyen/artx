@@ -1,30 +1,73 @@
 # artx
 
-Zero-JavaScript, security-first UI components for Rust that render semantic HTML and track only the CSS each page uses.
+[![CI](https://github.com/c-oyen/artx/actions/workflows/ci.yml/badge.svg)](https://github.com/c-oyen/artx/actions/workflows/ci.yml)
+[![Licence: MIT OR Apache-2.0](https://img.shields.io/badge/licence-MIT%20OR%20Apache--2.0-blue)](#license)
 
-## Features
+UI components for Rust that render to semantic HTML and CSS, without JavaScript.
 
-- **Zero JavaScript** — modals (`<dialog>` with `command`/`commandfor` and `closedby`), responsive navigation (`<details>` + `::details-content`), and cross-page `@view-transition` work under `script-src 'none'`.
-- **Safe by default** — text and attributes are escaped, URL attributes require validated `Href`, duplicate element IDs fail page rendering, and raw HTML requires `Raw::new`.
-- **Per-page CSS bundling** — components record content-hashed `Style`s during render so pages link only the stylesheets they use.
-- **Variable-only theming** — override `--artx-*` tokens to restyle a site without touching component CSS.
-- **Zero required dependencies** — optional `askama` feature implements `askama::filters::HtmlSafe` for rendered HTML.
+- **No JavaScript.** Dialogs, menus and page transitions use the browser's own features, so they work under `script-src 'none'`.
+- **Safe by default.** Text and attributes are escaped, links are validated, and a repeated id is an error.
+- **Only the CSS a page uses.** Each page reports the stylesheets its components need, with file names that can be cached forever.
+- **One set of variables per site.** Override `--artx-*` to give each site its own look.
+- **No required dependencies.** Askama support is an optional feature.
 
-## Running the example
+artx is at an early stage. It has a button, a dialog and an admin shell, and its API can still change.
+
+## Use
+
+artx is not on crates.io yet, so add it from Git:
+
+```toml
+[dependencies]
+artx = { git = "https://github.com/c-oyen/artx" }
+```
+
+Build components, then render them once per page:
+
+```rust
+use artx::{Dialog, Dismiss, Id, THEME, Web};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let dialog = Dialog {
+        id: Id::new("delete-user-42")?,
+        title: "Delete Ana?".into(),
+        body: "This cannot be undone.",
+        close_label: "Cancel".into(),
+        actions: (),
+        dismiss: Dismiss::Request,
+    };
+    let page = Web::page(&(dialog.trigger("Delete"), &dialog))?;
+
+    // Link THEME first, then the styles this page used.
+    for style in std::iter::once(&THEME).chain(&page.styles) {
+        println!(r#"<link rel="stylesheet" href="/assets/{}">"#, style.file());
+    }
+    println!("{}", page.body);
+    Ok(())
+}
+```
+
+Serve each entry of `artx::STYLES` at its `file()` name.
+
+## Example
+
+A complete admin panel with Axum and Askama, where you can add and delete users:
 
 ```sh
 cargo run --example admin --features askama -- [sidebar|navbar] [default|warm] [port]
 ```
 
-## Contributing & Releases
+## Requirements
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for commit conventions, local hook setup, and the automated release workflow.
+- Rust 1.88 or later.
+- To open dialogs: Chrome 135, Firefox 144 or Safari 26.2. In older browsers the button does nothing.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to make a change, [AGENTS.md](AGENTS.md) for the design rules, and [SECURITY.md](SECURITY.md) to report a security problem. The design is explained in [docs/designs](docs/designs/admin-shell-render-core.md).
 
 ## License
 
-Licensed under either of:
+Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or [MIT license](LICENSE-MIT) at your option.
 
-- Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE))
-- MIT License ([LICENSE-MIT](LICENSE-MIT))
-
-at your option.
+Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in the work by you, as defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.

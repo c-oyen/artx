@@ -51,22 +51,24 @@ docs: add variable-only theming example
 chore(release): prepare v0.2.0
 ```
 
-## Pre-PR Verification
+## Pull Requests
 
-Run the same checks CI runs before opening a pull request:
+`main` accepts changes only through pull requests that pass CI.
 
-```sh
-cargo fmt --all -- --check
-cargo clippy --all-targets --no-default-features -- -D warnings
-cargo clippy --all-targets --all-features -- -D warnings
-cargo test --no-default-features
-cargo test --all-features
-cargo test --doc --all-features
-cargo check --target wasm32-unknown-unknown --no-default-features
-cargo check --target wasm32-unknown-unknown --all-features
-```
+1. Branch from `main`, for example `feat/card` or `fix/shell-menu`.
+2. Add a test that fails without your change. Change behaviour and its documentation together.
+3. Run the same checks as CI:
 
-Keep commits atomic so each commit builds and passes tests cleanly.
+   ```sh
+   rustup target add wasm32-unknown-unknown
+   scripts/check.sh
+   ```
+
+4. Open a pull request whose title is a valid commit subject. It becomes the commit message when the request is squashed.
+
+Squash small pull requests. Rebase when each commit is useful on its own, and keep each one building and passing its tests.
+
+The design rules that components must follow are in [AGENTS.md](AGENTS.md). They apply to people as well as to AI agents.
 
 ## Releases
 
@@ -84,7 +86,7 @@ Releases follow [Semantic Versioning 2.0.0](https://semver.org/) and [Keep a Cha
 
 ### Publishing to crates.io (when ready)
 
-Per the design doc, `git_only = true` and `publish = false` are set in `release-plz.toml` while `artx` is validated in real projects as a path/git dependency. When ready to publish to crates.io:
+Following the [design doc](docs/designs/admin-shell-render-core.md), `git_only = true` and `publish = false` are set in `release-plz.toml` while `artx` is validated in real projects as a path/git dependency. When ready to publish to crates.io:
 
 1. Verify the `repository` URL in `Cargo.toml`.
 2. Add a `CARGO_REGISTRY_TOKEN` secret to the GitHub repository.
