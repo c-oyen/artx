@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 description = "Zero-JavaScript, security-first UI components for Rust that render HTML and track per-page CSS"
 license = "MIT OR Apache-2.0"
+repository = "https://github.com/c-oyen/artx"
 readme = "README.md"
 keywords = ["html", "ui", "components", "web", "css"]
 categories = ["web-programming", "template-engine", "gui"]

@@ -84,11 +84,11 @@ Releases follow [Semantic Versioning 2.0.0](https://semver.org/) and [Keep a Cha
 
 ### Publishing to crates.io (when ready)
 
-Per the design doc, `publish = false` is set in `release-plz.toml` while `artx` is validated in real projects as a path/git dependency. When ready to publish to crates.io:
+Per the design doc, `git_only = true` and `publish = false` are set in `release-plz.toml` while `artx` is validated in real projects as a path/git dependency. When ready to publish to crates.io:
 
-1. Verify `repository` and `homepage` URLs in `Cargo.toml`.
+1. Verify the `repository` URL in `Cargo.toml`.
 2. Add a `CARGO_REGISTRY_TOKEN` secret to the GitHub repository.
-3. Change `publish = true` in `release-plz.toml`.
+3. Set `git_only = false` and `publish = true` in `release-plz.toml`.
 
 ### Note on Release PR CI
 
