@@ -1,0 +1,54 @@
+#!/bin/sh
+# Validate commit messages against Conventional Commits 1.0.0.
+# Used both as a local git commit-msg hook (`git config core.hooksPath .githooks`)
+# and by GitHub Actions CI.
+
+set -eu
+
+if [ "$#" -lt 1 ] || [ ! -f "$1" ]; then
+    echo "Usage: $0 <commit-msg-file>" >&2
+    exit 2
+fi
+
+# Extract the first line, stripping trailing CR for Windows line endings.
+subject=$(head -n 1 "$1" | tr -d '\r')
+
+# Allow git-generated merge, revert, and autosquash commits.
+case "$subject" in
+    Merge\ *|Revert\ \"*\"|fixup!\ *|squash!\ *|amend!\ *)
+        exit 0
+        ;;
+esac
+
+pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9][a-z0-9/_-]*\))?(!)?: [^[:space:]].*$'
+
+if ! printf '%s\n' "$subject" | grep -Eq "$pattern"; then
+    cat >&2 <<EOF
+Invalid commit message:
+  $subject
+
+Expected Conventional Commits format:
+  <type>[optional (scope)][!]: <description>
+
+Allowed types:
+  feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert
+
+Examples:
+  feat(dialog): add closedby attribute support
+  fix(shell): ignore trailing slash when matching active route
+  feat(web)!: require Href for src attributes
+  docs: explain theme variable overrides
+EOF
+    exit 1
+fi
+
+length=$(printf '%s' "$subject" | wc -m | tr -d ' ')
+if [ "$length" -gt 72 ]; then
+    cat >&2 <<EOF
+Commit subject is too long ($length characters; max 72):
+  $subject
+
+Keep the first line concise and put details in the commit body after a blank line.
+EOF
+    exit 1
+fi
