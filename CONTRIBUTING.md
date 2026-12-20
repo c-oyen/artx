@@ -78,20 +78,13 @@ Releases follow [Semantic Versioning 2.0.0](https://semver.org/) and [Keep a Cha
 
 1. Merge Conventional Commits into `main`.
 2. GitHub Actions (`release-plz.yml`) automatically opens or updates a **Release PR** that:
-   - Computes the next SemVer version from commits since the last tag (and checks API compatibility with `cargo-semver-checks`).
+   - Computes the next SemVer version from commits since the last release (and checks API compatibility with `cargo-semver-checks`).
    - Updates `version` in `Cargo.toml`.
    - Updates `CHANGELOG.md` using `cliff.toml`.
 3. Review and merge the Release PR.
-4. On merge to `main`, `release-plz` tags `v<version>` and creates the GitHub Release.
+4. On merge to `main`, `release-plz` publishes the crate to crates.io (using `secrets.CARGO_REGISTRY_TOKEN`), tags `v<version>`, and creates the GitHub Release.
 
-### Publishing to crates.io (when ready)
+### Release Tokens
 
-Following the [design doc](docs/designs/admin-shell-render-core.md), `git_only = true` and `publish = false` are set in `release-plz.toml` while `artx` is validated in real projects as a path/git dependency. When ready to publish to crates.io:
-
-1. Verify the `repository` URL in `Cargo.toml`.
-2. Add a `CARGO_REGISTRY_TOKEN` secret to the GitHub repository.
-3. Set `git_only = false` and `publish = true` in `release-plz.toml`.
-
-### Release PR CI Token
-
-`.github/workflows/release-plz.yml` uses `secrets.RELEASE_PLZ_TOKEN` (falling back to `GITHUB_TOKEN`) so Release PRs automatically trigger `ci.yml`. Remember to rotate `RELEASE_PLZ_TOKEN` before it expires.
+- `secrets.CARGO_REGISTRY_TOKEN` — crates.io API token (`publish-new` and `publish-update` scopes) used by `release-plz` to publish releases.
+- `secrets.RELEASE_PLZ_TOKEN` — GitHub fine-grained PAT (falling back to `GITHUB_TOKEN`) so Release PRs automatically trigger `ci.yml`. Remember to rotate both tokens before they expire.
