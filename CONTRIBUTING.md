@@ -90,6 +90,6 @@ Per the design doc, `git_only = true` and `publish = false` are set in `release-
 2. Add a `CARGO_REGISTRY_TOKEN` secret to the GitHub repository.
 3. Set `git_only = false` and `publish = true` in `release-plz.toml`.
 
-### Note on Release PR CI
+### Release PR CI Token
 
-By default, PRs opened with `GITHUB_TOKEN` do not trigger other GitHub Actions workflows. Close and reopen the Release PR once to trigger `ci.yml`, or configure a fine-grained PAT / GitHub App token (`RELEASE_PLZ_TOKEN`) in `.github/workflows/release-plz.yml`.
+`.github/workflows/release-plz.yml` uses `secrets.RELEASE_PLZ_TOKEN` (falling back to `GITHUB_TOKEN`) so Release PRs automatically trigger `ci.yml`. Remember to rotate `RELEASE_PLZ_TOKEN` before it expires.
