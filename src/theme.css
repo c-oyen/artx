@@ -1,0 +1,28 @@
+:root {
+  --artx-accent: #1d4ed8;
+  --artx-on-accent: #ffffff;
+  --artx-surface: #ffffff;
+  --artx-text: #1b1f27;
+  --artx-muted: #596273;
+  --artx-border: #868e9c;
+  --artx-danger: #b42318;
+  --artx-on-danger: #ffffff;
+  --artx-backdrop: rgb(0 0 0 / 0.45);
+  --artx-radius: 0.5rem;
+  --artx-space: 1rem;
+  --artx-font: system-ui, sans-serif;
+  --artx-rail: 14rem;
+}
+
+body {
+  margin: 0;
+  background: var(--artx-surface);
+  color: var(--artx-text);
+  font: 1rem/1.5 var(--artx-font);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}

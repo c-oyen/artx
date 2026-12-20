@@ -1,0 +1,64 @@
+/* Never set `display` here: it would show closed dialogs. */
+.artx-dialog {
+  box-sizing: border-box;
+  width: min(28rem, calc(100vw - 2 * var(--artx-space)));
+  max-width: none;
+  padding: calc(var(--artx-space) * 1.5);
+  border: 1px solid var(--artx-border);
+  border-radius: var(--artx-radius);
+  background: var(--artx-surface);
+  color: var(--artx-text);
+  /* A dialog often sits in a table cell, whose text styles it would inherit. */
+  font: 1rem/1.5 var(--artx-font);
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.artx-dialog::backdrop {
+  background: var(--artx-backdrop);
+}
+
+.artx-dialog > h2 {
+  margin: 0 0 calc(var(--artx-space) * 0.5);
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.artx-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: calc(var(--artx-space) * 0.5);
+  margin-top: calc(var(--artx-space) * 1.5);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .artx-dialog,
+  .artx-dialog::backdrop {
+    opacity: 0;
+    transition: opacity 0.15s, translate 0.15s, overlay 0.15s allow-discrete,
+      display 0.15s allow-discrete;
+  }
+
+  .artx-dialog {
+    translate: 0 0.5rem;
+  }
+
+  .artx-dialog[open],
+  .artx-dialog[open]::backdrop {
+    opacity: 1;
+    translate: none;
+  }
+
+  @starting-style {
+    .artx-dialog[open],
+    .artx-dialog[open]::backdrop {
+      opacity: 0;
+    }
+
+    .artx-dialog[open] {
+      translate: 0 0.5rem;
+    }
+  }
+}

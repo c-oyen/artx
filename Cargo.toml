@@ -1,0 +1,38 @@
+[package]
+name = "artx"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Zero-JavaScript, security-first UI components for Rust that render HTML and track per-page CSS"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/c-oyen/artx"
+readme = "README.md"
+keywords = ["html", "ui", "components", "web", "css"]
+categories = ["web-programming", "template-engine", "gui"]
+exclude = [
+    ".github/",
+    ".githooks/",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "cliff.toml",
+    "docs/",
+    "release-plz.toml",
+    "scripts/",
+]
+
+[features]
+# Lets a page's `body` go into an Askama template without being escaped again.
+askama = ["dep:askama"]
+
+[dependencies]
+askama = { version = "0.16.1", default-features = false, optional = true }
+
+[dev-dependencies]
+askama = { version = "0.16.1", default-features = false, features = ["derive", "std"] }
+axum = { version = "0.8.9", default-features = false, features = ["form", "http1", "tokio"] }
+tokio = { version = "1.54.2", features = ["macros", "net", "rt"] }
+tower = { version = "0.5.3", features = ["util"] }
+
+[lints.rust]
+unreachable_pub = "warn"
+unsafe_code = "forbid"

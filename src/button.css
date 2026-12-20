@@ -1,0 +1,56 @@
+.artx-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--artx-space) * 0.5) var(--artx-space);
+  border: 1px solid transparent;
+  border-radius: var(--artx-radius);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.artx-button:focus-visible {
+  outline: 2px solid var(--artx-accent);
+  outline-offset: 2px;
+}
+
+.artx-button-primary {
+  background: var(--artx-accent);
+  color: var(--artx-on-accent);
+}
+
+.artx-button-secondary {
+  border-color: var(--artx-border);
+  background: var(--artx-surface);
+  color: var(--artx-text);
+}
+
+.artx-button-danger {
+  background: var(--artx-danger);
+  color: var(--artx-on-danger);
+}
+
+.artx-button-primary:hover {
+  background: color-mix(in oklab, var(--artx-accent) 88%, var(--artx-text));
+}
+
+.artx-button-secondary:hover {
+  background: color-mix(in oklab, var(--artx-surface) 92%, var(--artx-text));
+}
+
+.artx-button-danger:hover {
+  background: color-mix(in oklab, var(--artx-danger) 88%, var(--artx-text));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .artx-button {
+    transition: background-color 0.15s, translate 0.1s;
+  }
+
+  .artx-button:active {
+    translate: 0 1px;
+  }
+}
