@@ -5,6 +5,9 @@ use std::{error::Error, fmt};
 pub struct Href(String);
 
 impl Href {
+    /// Accepts a path starting with a single `/`, or an `http` or `https` URL with a host.
+    ///
+    /// Everything else fails, including `javascript:`, `//host`, backslashes and control characters.
     pub fn new(link: impl Into<String>) -> Result<Self, InvalidHref> {
         let link = link.into();
         // Browsers read `\` as `/` and drop tabs and newlines, so `/\host` would leave the site.
@@ -16,6 +19,7 @@ impl Href {
         }
     }
 
+    /// The link as it was given.
     pub fn as_str(&self) -> &str {
         &self.0
     }
@@ -38,6 +42,7 @@ fn is_web_url(link: &str) -> bool {
 pub struct Id(String);
 
 impl Id {
+    /// Fails if the id is empty or contains whitespace.
     pub fn new(id: impl Into<String>) -> Result<Self, InvalidId> {
         let id = id.into();
         if id.is_empty() || id.contains(char::is_whitespace) {
@@ -47,11 +52,13 @@ impl Id {
         }
     }
 
+    /// The id as it was given.
     pub fn as_str(&self) -> &str {
         &self.0
     }
 }
 
+/// A link that [`Href::new`] refused.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct InvalidHref(String);
 
@@ -63,6 +70,7 @@ impl fmt::Display for InvalidHref {
 
 impl Error for InvalidHref {}
 
+/// An id that [`Id::new`] refused.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct InvalidId(String);
 

@@ -8,13 +8,17 @@ pub(crate) const STYLE: Style = Style::new("dialog", include_str!("dialog.css"))
 /// Chrome 135, Firefox 144 or Safari 26.2; in older browsers the trigger does nothing.
 #[derive(Debug, Clone)]
 pub struct Dialog<B, A = ()> {
+    /// Must be unique on the page. Build it from the record's key, such as `delete-user-42`.
     pub id: Id,
+    /// The heading, which is also the accessible name.
     pub title: String,
+    /// Shown between the title and the buttons.
     pub body: B,
     /// The label of the close button, which is always shown.
     pub close_label: String,
     /// Shown after the close button. Use `()` for none.
     pub actions: A,
+    /// What closes the dialog besides its own buttons.
     pub dismiss: Dismiss,
 }
 

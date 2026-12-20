@@ -7,27 +7,37 @@ pub(crate) const STYLE: Style = Style::new("button", include_str!("button.css"))
 /// [`Dialog`]: crate::Dialog
 #[derive(Debug, Clone)]
 pub struct Button {
+    /// The visible text, which is also the accessible name.
     pub label: String,
+    /// How much the button stands out.
     pub kind: ButtonKind,
+    /// What pressing the button does.
     pub action: ButtonAction,
 }
 
+/// How much a [`Button`] stands out.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ButtonKind {
     /// The main action on a page. Use one.
     Primary,
+    /// Any other action.
     Secondary,
     /// An action that destroys something.
     Danger,
 }
 
+/// What pressing a [`Button`] does.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ButtonAction {
     /// Submits the form around the button.
     Submit,
     /// Follows a link.
     Link(Href),
+    /// Opens the dialog with this id. Prefer [`Dialog::trigger`], which cannot name a wrong id.
+    ///
+    /// [`Dialog::trigger`]: crate::Dialog::trigger
     OpenDialog(Id),
+    /// Closes the dialog with this id.
     CloseDialog(Id),
 }
 

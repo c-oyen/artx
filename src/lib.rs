@@ -32,6 +32,13 @@
 //! With the `askama` feature, `{{ body }}` in an Askama template writes a page's `body` without
 //! escaping it again. `examples/admin.rs` is a complete admin panel built this way.
 
+#![warn(missing_docs)]
+
+/// Compiles and runs the README's example.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct Readme;
+
 mod button;
 mod dialog;
 mod shell;
@@ -53,6 +60,7 @@ pub const STYLES: &[Style] = &[THEME, button::STYLE, dialog::STYLE, shell::STYLE
 
 /// Draws a component onto the platform `P`. [`Web`] is the only platform artx provides.
 pub trait Render<P: ?Sized> {
+    /// Writes the component into `out`.
     fn render(&self, out: &mut P);
 }
 

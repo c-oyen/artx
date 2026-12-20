@@ -8,12 +8,15 @@ pub(crate) const STYLE: Style = Style::new("shell", include_str!("shell.css"));
 /// both layouts collapse the menu behind a button.
 #[derive(Debug, Clone)]
 pub struct AdminShell<B, A = ()> {
+    /// Shown beside or above the menu.
     pub site_name: String,
     /// The label of the button that opens the menu on narrow screens, such as "Menu".
     pub menu_label: String,
     /// The label of the keyboard shortcut to the content, such as "Skip to content".
     pub skip_label: String,
+    /// The menu, in display order.
     pub nav: Vec<NavItem>,
+    /// Where the menu sits on wide screens.
     pub layout: Layout,
     /// The path of the current request. It decides which menu item is highlighted.
     pub current_path: String,
@@ -21,18 +24,25 @@ pub struct AdminShell<B, A = ()> {
     pub title: String,
     /// Shown beside the title. Use `()` for none.
     pub actions: A,
+    /// The page's content.
     pub body: B,
 }
 
+/// A link in the menu of an [`AdminShell`].
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NavItem {
+    /// The visible text.
     pub label: String,
+    /// Where the link goes. The item is highlighted on this path and on every path below it.
     pub href: Href,
 }
 
+/// Where an [`AdminShell`] puts the menu on wide screens.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Layout {
+    /// In a column beside the page.
     Sidebar,
+    /// In a row above the page.
     Navbar,
 }
 

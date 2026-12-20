@@ -160,6 +160,7 @@ impl Render<Web> for String {
 pub struct Raw(String);
 
 impl Raw {
+    /// Marks HTML as trusted.
     pub fn new(html: impl Into<String>) -> Self {
         Self(html.into())
     }
@@ -174,7 +175,11 @@ impl Render<Web> for Raw {
 /// A rendered component and the stylesheets its page must link.
 #[derive(Debug)]
 pub struct Page {
+    /// The HTML to place inside `<body>`.
     pub body: Html,
+    /// The stylesheets to link after [`THEME`], in order.
+    ///
+    /// [`THEME`]: crate::THEME
     pub styles: Vec<Style>,
 }
 
@@ -230,6 +235,7 @@ impl Style {
         format!("{}.{:016x}.css", self.name, self.hash)
     }
 
+    /// The stylesheet's contents.
     pub const fn css(&self) -> &'static str {
         self.css
     }
