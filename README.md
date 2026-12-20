@@ -1,6 +1,8 @@
 # artx
 
 [![CI](https://github.com/c-oyen/artx/actions/workflows/ci.yml/badge.svg)](https://github.com/c-oyen/artx/actions/workflows/ci.yml)
+[![Crates.io](https://img.shields.io/crates/v/artx.svg)](https://crates.io/crates/artx)
+[![Docs.rs](https://docs.rs/artx/badge.svg)](https://docs.rs/artx)
 [![Licence: MIT OR Apache-2.0](https://img.shields.io/badge/licence-MIT%20OR%20Apache--2.0-blue)](#license)
 
 UI components for Rust that render to semantic HTML and CSS, without JavaScript.
@@ -15,11 +17,18 @@ artx is at an early stage. It has a button, a dialog and an admin shell, and its
 
 ## Use
 
-artx is not on crates.io yet, so add it from Git:
+Add `artx` to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-artx = { git = "https://github.com/c-oyen/artx" }
+artx = "0.1"
+```
+
+With Askama support:
+
+```toml
+[dependencies]
+artx = { version = "0.1", features = ["askama"] }
 ```
 
 Build components, then render them once per page:
